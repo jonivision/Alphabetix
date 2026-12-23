@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		473CD15694D04C018FA8AE65 /* FreestyleViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE329170134342DA8EBFB572 /* FreestyleViewer.swift */; };
 		B6EE9F817B1C4AE284F91293 /* PersonalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053907D8F594206B80A00D5 /* PersonalStore.swift */; };
 		DFB17B17C5934E989A6F81EC /* PersonalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784DFC811AC34EC987F465A4 /* PersonalView.swift */; };
 		375FB2802962BB0F009F10AC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 375FB27F2962BB0F009F10AC /* Assets.xcassets */; };
@@ -60,6 +61,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		BE329170134342DA8EBFB572 /* FreestyleViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreestyleViewer.swift; sourceTree = "<group>"; };
 		F053907D8F594206B80A00D5 /* PersonalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalStore.swift; sourceTree = "<group>"; };
 		784DFC811AC34EC987F465A4 /* PersonalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalView.swift; sourceTree = "<group>"; };
 		0558F2D2EE052A568212CC0A /* BookingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookingTests.swift; sourceTree = "<group>"; };
@@ -142,6 +144,7 @@
 				6735AD73064CD3A5CF161883 /* BookingStore.swift */,
 				F053907D8F594206B80A00D5 /* PersonalStore.swift */,
 				784DFC811AC34EC987F465A4 /* PersonalView.swift */,
+				BE329170134342DA8EBFB572 /* FreestyleViewer.swift */,
 				E677BA5CFB4D4C78751028BC /* BookingView.swift */,
 			);
 			path = Alphabetix;
@@ -344,6 +347,7 @@
 				919B26C7DB2C1ECA673C3BAB /* BookingStore.swift in Sources */,
 				B6EE9F817B1C4AE284F91293 /* PersonalStore.swift in Sources */,
 				DFB17B17C5934E989A6F81EC /* PersonalView.swift in Sources */,
+				473CD15694D04C018FA8AE65 /* FreestyleViewer.swift in Sources */,
 				CBB56B0CC15AFF77487C2E7E /* BookingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -529,6 +533,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
 				INFOPLIST_FILE = Alphabetix/Info.plist;
+				ALPHABETIX_HOST = "alphabetix-railway-proxy.jonivision.workers.dev";
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Alphabetix/Alphabetix.entitlements;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -565,6 +570,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
 				INFOPLIST_FILE = Alphabetix/Info.plist;
+				ALPHABETIX_HOST = "alphabetix-railway-proxy.jonivision.workers.dev";
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Alphabetix/Alphabetix.entitlements;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

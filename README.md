@@ -61,11 +61,25 @@ Refresh when switching devices. Edits to the same entry require the current
 version; copy a conflicting draft before reloading. Disconnecting restores
 the previous local power letter. Journal dates follow the calendar selection.
 
-For a device or Release build, set the `ALPHABETIX_HOST` build setting to the
-Rails hostname without a scheme or path. The app uses HTTPS. The default is
-unconfigured. For sandbox testing, disable Xcode's local StoreKit configuration,
+Device and Release builds default to `alphabetix-railway-proxy.jonivision.workers.dev`
+over HTTPS. Override `ALPHABETIX_HOST` with a hostname without a scheme or path.
+For sandbox testing, disable Xcode's local StoreKit configuration,
 use a sandbox account and point at a non-production Rails server configured for
 Sandbox. Product IDs are `alphabetix.freestyle.standard` and `alphabetix.freestyle.deluxe`.
+
+## Play a freestyle
+
+Tap **Freestyles** next to the booking button. **Public** lists opt-in
+deliveries without signing in. **Mine** uses the linked customer's delivered
+orders, including private ones. Pull to refresh. Tap a letter to play; audio
+has seek, pause and ten-second skips, and video uses native AVKit controls.
+Playback waits for a temporary download, which is removed on leaving the
+player. Saving or sharing a copy is independent of gallery publication.
+
+For the optional playback integration test, deliver public W audio and private
+V video to a disposable local account. Set `TEST_RUNNER_ALPHABETIX_VIEWER_CODE`
+to its pairing code for `xcodebuild test`. The test checks the public list,
+authorization, video playback and temporary file removal.
 
 ## Test a Freestyle booking
 

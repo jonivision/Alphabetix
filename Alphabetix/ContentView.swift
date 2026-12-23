@@ -18,6 +18,7 @@ struct ContentView: View {
     @State private var settings = false
     @State private var jump = false
     @State private var booking = false
+    @State private var viewing = false
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -57,11 +58,11 @@ struct ContentView: View {
                     .frame(maxWidth: .infinity, minHeight: max(0, proxy.size.height - 130))
                 }
                 .scrollIndicators(.hidden)
-                Button { booking = true } label: {
-                    Label("Book a Freestyle", systemImage: "waveform")
-                        .font(.headline).padding(.horizontal, 26).frame(minHeight: 48)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) { freestyleActions }.fixedSize(horizontal: true, vertical: false)
+                    VStack(spacing: 6) { freestyleActions }
                 }
-                .liquidControl()
+                .padding(.horizontal, 8)
                 .padding(.vertical, 8)
             }
             .foregroundStyle(ink)
@@ -69,6 +70,7 @@ struct ContentView: View {
         }
         .background { sky.ignoresSafeArea() }
         .sheet(isPresented: $settings) { preferences }
+        .sheet(isPresented: $viewing) { FreestyleViewer(selected: selection) }
         .sheet(isPresented: $booking) {
             BookingView(letter: days.letter(on: selection))
         }
@@ -104,6 +106,17 @@ struct ContentView: View {
                 if !Task.isCancelled { failed = true }
             }
         }
+    }
+
+    @ViewBuilder private var freestyleActions: some View {
+        Button { viewing = true } label: {
+            Label("Freestyles", systemImage: "play.circle.fill")
+                .font(.headline).padding(.horizontal, 18).frame(minHeight: 48)
+        }.liquidControl()
+        Button { booking = true } label: {
+            Label("Book a Freestyle", systemImage: "waveform")
+                .font(.headline).padding(.horizontal, 16).frame(minHeight: 48)
+        }.liquidControl()
     }
 
     private struct Refresh: Equatable {

@@ -231,14 +231,34 @@ final class PersonalStore: ObservableObject {
         await refresh()
     }
 
+    func publicRecordings() async throws -> [Recording] {
+        guard let server else { throw SyncFailure.unavailable }
+        let url = server.deletingLastPathComponent().appending(path: "gallery.json")
+        let (data, response) = try await session.data(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw SyncFailure.unavailable }
+        return try JSONDecoder().decode([Recording].self, from: data)
+    }
+
     func download(_ order: Order) async throws -> URL {
-        guard let server, let credential = token else { throw SyncFailure.unauthorized }
-        var request = URLRequest(url: server.appending(path: order.path + "/download"))
-        request.setValue("Bearer \(credential)", forHTTPHeaderField: "Authorization")
+        try await recordingFile(Recording(order), mine: true)
+    }
+
+    func recordingFile(_ recording: Recording, mine: Bool) async throws -> URL {
+        guard let server else { throw SyncFailure.unavailable }
+        let base = mine ? server : server.deletingLastPathComponent()
+        let credential = token
+        var request = URLRequest(url: base.appending(path: "bookings/\(recording.id.uuidString.lowercased())/download"))
+        if mine {
+            guard let credential else { throw SyncFailure.unauthorized }
+            request.setValue("Bearer \(credential)", forHTTPHeaderField: "Authorization")
+        }
         let (temporary, response) = try await session.download(for: request)
-        guard credential == token, (response as? HTTPURLResponse)?.statusCode == 200 else { throw SyncFailure.unavailable }
+        try Task.checkCancellation()
+        let formats = ["audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/x-wav": "wav", "audio/wav": "wav", "video/mp4": "mp4"]
+        guard !mine || credential == token, (response as? HTTPURLResponse)?.statusCode == 200,
+              let ext = formats[response.mimeType ?? ""] else { throw SyncFailure.unavailable }
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-            .appendingPathExtension((response.suggestedFilename as NSString?)?.pathExtension ?? "mp3")
+            .appendingPathExtension(ext)
         try FileManager.default.moveItem(at: temporary, to: url)
         return url
     }

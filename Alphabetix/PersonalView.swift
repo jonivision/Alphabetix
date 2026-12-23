@@ -68,6 +68,11 @@ struct PersonalView: View {
                                 else { sharing = order }
                             }
                             if order.status == "delivered" {
+                                NavigationLink {
+                                    RecordingPlayer(recording: Recording(order), mine: true)
+                                } label: {
+                                    Label("Play freestyle", systemImage: "play.circle.fill")
+                                }
                                 Button("Download recording") {
                                     Task {
                                         do {

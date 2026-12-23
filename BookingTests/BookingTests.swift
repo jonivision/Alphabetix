@@ -1,10 +1,51 @@
 import XCTest
+import AVFoundation
 import StoreKit
 import StoreKitTest
 import Combine
 @testable import Alphabetix
 
 final class BookingTests: XCTestCase {
+    @MainActor
+    func testFreestylePlayback() async throws {
+        guard let code = ProcessInfo.processInfo.environment["ALPHABETIX_VIEWER_CODE"] else {
+            throw XCTSkip("Local gallery fixture: public W audio and private V video")
+        }
+        let account = PersonalStore(keychainService: "Alphabetix.Playback.Tests")
+        let gallery = try await account.publicRecordings()
+        let audio = try XCTUnwrap(gallery.first { $0.letter == "W" })
+        let playback = Playback()
+        defer { playback.stop() }
+        await playback.prepare(audio, mine: false, account: account)
+        let file = try XCTUnwrap(playback.file)
+        XCTAssertFalse(playback.video)
+        XCTAssertNotNil(playback.player.currentItem)
+        playback.stop()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+        try await account.pair(code)
+        let video = try XCTUnwrap(account.space?.bookings.first { $0.letter == "V" })
+        XCTAssertFalse(gallery.contains { $0.id == video.id })
+        await playback.prepare(Recording(video), mine: false, account: account)
+        XCTAssertTrue(playback.failed)
+        XCTAssertNil(playback.file)
+        await playback.prepare(Recording(video), mine: true, account: account)
+        let privateFile = try XCTUnwrap(playback.file)
+        XCTAssertTrue(playback.video)
+        let ready = expectation(description: "Video playback advances")
+        let observer = playback.player.addBoundaryTimeObserver(
+            forTimes: [NSValue(time: CMTime(seconds: 0.1, preferredTimescale: 600))],
+            queue: .main
+        ) { ready.fulfill() }
+        playback.play()
+        await fulfillment(of: [ready], timeout: 8)
+        playback.player.removeTimeObserver(observer)
+        playback.stop()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: privateFile.path))
+        await account.unlink()
+        await playback.prepare(Recording(video), mine: true, account: account)
+        XCTAssertNil(playback.file)
+    }
+
     #if DEBUG && targetEnvironment(simulator)
     @MainActor
     func testLocalPreview() async throws {
