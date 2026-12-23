@@ -5,7 +5,9 @@ struct ContentView: View {
     @Environment(\.openURL) private var openURL
     // Retain the original preferences so existing installs keep their selections.
     @AppStorage("theem") private var theme = "system"
-    @AppStorage("powerLetter") private var power = ""
+    @AppStorage("powerLetter") private var localPower = ""
+    @EnvironmentObject private var account: PersonalStore
+    private var power: String { account.linked ? account.space?.powerLetter ?? "" : localPower }
     @AppStorage("reminders") private var reminders = true
     @State private var today = Date.now
     @State private var selection = Date.now
@@ -84,7 +86,12 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             updateDate()
         }
-        .task(id: phase) { if phase == .active { updateDate() } }
+        .task(id: phase) {
+            if phase == .active {
+                updateDate()
+                await account.refresh()
+            }
+        }
         .task(id: Refresh(active: phase == .active, enabled: reminders, request: requesting, date: today)) {
             guard phase == .active else { return }
             do {
@@ -184,7 +191,11 @@ struct ContentView: View {
     private var preferences: some View {
         NavigationStack {
             Form {
-                Picker("Power letter", selection: $power) {
+                NavigationLink("My space · iPhone sync") { PersonalView(selected: selection) }
+                Picker("Power letter", selection: Binding(get: { power }, set: { letter in
+                    if account.linked { Task { await account.setPower(letter) } }
+                    else { localPower = letter }
+                })) {
                     Text("None").tag("")
                     ForEach(LetterCalendar.letters, id: \.self) { Text($0) }
                 }

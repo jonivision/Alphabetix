@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B6EE9F817B1C4AE284F91293 /* PersonalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053907D8F594206B80A00D5 /* PersonalStore.swift */; };
+		DFB17B17C5934E989A6F81EC /* PersonalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784DFC811AC34EC987F465A4 /* PersonalView.swift */; };
 		375FB2802962BB0F009F10AC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 375FB27F2962BB0F009F10AC /* Assets.xcassets */; };
 		375FB2832962BB0F009F10AC /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 375FB2822962BB0F009F10AC /* Preview Assets.xcassets */; };
 		37BC144A296C00EC009997F6 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 37BC1449296C00EC009997F6 /* Preview Assets.xcassets */; };
@@ -58,6 +60,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		F053907D8F594206B80A00D5 /* PersonalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalStore.swift; sourceTree = "<group>"; };
+		784DFC811AC34EC987F465A4 /* PersonalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalView.swift; sourceTree = "<group>"; };
 		0558F2D2EE052A568212CC0A /* BookingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookingTests.swift; sourceTree = "<group>"; };
 		2B8AC9DBCF385261923AC8AB /* Reminders.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		375FB2782962BB0C009F10AC /* Alphabetix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Alphabetix.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -136,6 +140,8 @@
 				4E04C9DB73EF37052545562A /* ContentView.swift */,
 				2B8AC9DBCF385261923AC8AB /* Reminders.swift */,
 				6735AD73064CD3A5CF161883 /* BookingStore.swift */,
+				F053907D8F594206B80A00D5 /* PersonalStore.swift */,
+				784DFC811AC34EC987F465A4 /* PersonalView.swift */,
 				E677BA5CFB4D4C78751028BC /* BookingView.swift */,
 			);
 			path = Alphabetix;
@@ -336,6 +342,8 @@
 				93675139556FFE5D3E28B197 /* ContentView.swift in Sources */,
 				4A2304F6071D0BF06CB689B1 /* Reminders.swift in Sources */,
 				919B26C7DB2C1ECA673C3BAB /* BookingStore.swift in Sources */,
+				B6EE9F817B1C4AE284F91293 /* PersonalStore.swift in Sources */,
+				DFB17B17C5934E989A6F81EC /* PersonalView.swift in Sources */,
 				CBB56B0CC15AFF77487C2E7E /* BookingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -520,6 +528,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
+				INFOPLIST_FILE = Alphabetix/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -554,6 +563,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
+				INFOPLIST_FILE = Alphabetix/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

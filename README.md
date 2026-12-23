@@ -36,6 +36,22 @@ with separate preferences.
   of available width or more. Narrow windows stack them, with a shorter header
   on the outer display. Accessibility text sizes also use the stacked layout.
 
+## My space and sync
+
+Run the Rails app on `127.0.0.1:3210` for Debug simulator builds. Create an
+account on the website and use **My space → Get pairing code**. In the phone's
+settings, open **My space · iPhone sync** and enter the code. One iPhone can
+be connected at a time. Credentials are kept in the device-only Keychain.
+Refresh when switching devices. Edits to the same entry require the current
+version; copy a conflicting draft before reloading. Disconnecting restores
+the previous local power letter. Journal dates follow the calendar selection.
+
+For a device or Release build, set the `ALPHABETIX_HOST` build setting to the
+Rails hostname without a scheme or path. The app uses HTTPS. The default is
+unconfigured. For sandbox testing, disable Xcode's local StoreKit configuration,
+use a sandbox account and point at a non-production Rails server configured for
+Sandbox. Product IDs are `alphabetix.freestyle.standard` and `alphabetix.freestyle.deluxe`.
+
 ## Test a Freestyle booking
 
 In Xcode, run **Alphabetix** in Debug on an iPhone simulator. The shared scheme
@@ -48,10 +64,10 @@ Freestyle ($150 USD), pick A–Z, and optionally enter a note. The initial lette
 comes from the selected calendar day. The purchase is for a freestyle, not a
 time slot. Each product is a consumable, so repeat purchases are possible.
 
-Checkout is simulator-only in Debug. No real payments or artist notifications
-occur. The app stores requests locally, associates each with a UUID before
-checkout, and saves the verified Xcode transaction before finishing it. Reopen
-the form to see local history. Use fictional notes for testing.
+Standalone simulator checkout saves a local test history. When paired with a
+development server in demo mode, verified simulator purchases also go to its
+demo studio. Use fictional notes. Delivery defaults to private; account owners
+can change visibility and download delivered files in My space.
 
 To test automatically, run **Product → Test** with an iOS 17+ simulator.
 The hosted test uses `SKTestSession` and clears the simulator's local StoreKit
@@ -59,9 +75,10 @@ transactions. Use a dedicated simulator for tests.
 
 Before taking real orders, confirm the payment rules for the actual delivery
 format, activate developer membership and paid agreements for App Store sales,
-configure products and supported price points in App Store Connect, and add
-server-side verification, booking delivery, and a way to return the freestyle
-to the customer. Release checkout is disabled until that work is done.
+configure products and supported price points in App Store Connect, and validate
+the signed purchase against Rails in Sandbox. The Rails booking UUID is sent
+as `appAccountToken`. StoreKit transactions finish after the server acknowledges
+verification. Reopen the form on the original account to retry unfinished orders.
 
 ## Verify
 

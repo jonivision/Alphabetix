@@ -6,6 +6,43 @@ import Combine
 
 final class BookingTests: XCTestCase {
     @MainActor
+    func testRailsSync() async throws {
+        guard let code = ProcessInfo.processInfo.environment["ALPHABETIX_TEST_CODE"] else {
+            throw XCTSkip("Optional: pair a disposable account on localhost:3210")
+        }
+        let account = PersonalStore(keychainService: "Alphabetix.Sync.Tests")
+        try await account.pair(code)
+        await account.setPower("J")
+        XCTAssertEqual(account.space?.powerLetter, "J")
+        try await account.write(Writing(key: "page-1", body: "A test answer", version: -1))
+        try await account.write(Writing(key: "2026-12-23", body: "A test journal", version: -1))
+        await account.refresh()
+        XCTAssertEqual(account.space?.entries.count, 2)
+        XCTAssertEqual(account.space?.bookings.first?.letter, "B")
+        let order = try XCTUnwrap(account.space?.bookings.first)
+        await account.toggle(order)
+        XCTAssertEqual(account.space?.bookings.first?.published, true)
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Freestyles", withExtension: "storekit"))
+        let session = try SKTestSession(contentsOf: url)
+        session.resetToDefaultState()
+        session.disableDialogs = true
+        session.clearTransactions()
+        defer { session.clearTransactions() }
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let store = BookingStore(file: file, personal: account)
+        let listener = Task { await store.listen() }
+        defer { listener.cancel() }
+        await store.load()
+        await store.purchase(.deluxe, letter: "J", note: "Demo dedication", published: false)
+        XCTAssertNotNil(store.receipt, store.message ?? "Missing demo booking")
+        XCTAssertEqual(account.space?.bookings.first?.status, "paid")
+        XCTAssertEqual(account.space?.bookings.first?.published, false)
+        await account.unlink()
+        XCTAssertFalse(account.linked)
+    }
+
+    @MainActor
     func testLocalCheckout() async throws {
         let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Freestyles", withExtension: "storekit"))
         let session = try SKTestSession(contentsOf: url)
@@ -16,7 +53,7 @@ final class BookingTests: XCTestCase {
 
         let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: file) }
-        let store = BookingStore(file: file)
+        let store = BookingStore(file: file, personal: PersonalStore(keychainService: "Alphabetix.Offline.Tests"))
         let listener = Task { await store.listen() }
         defer { listener.cancel() }
         await store.load()
@@ -27,14 +64,15 @@ final class BookingTests: XCTestCase {
             let product = try XCTUnwrap(store.products[tier.rawValue])
             XCTAssertEqual(product.price, Decimal(tier.usd))
             XCTAssertEqual(product.priceFormatStyle.currencyCode, "USD")
-            await store.purchase(tier, letter: "Q", note: "  For a birthday  ")
+            await store.purchase(tier, letter: "Q", note: "  For a birthday  ", published: tier == .deluxe)
             let booking = try XCTUnwrap(store.receipt, store.message ?? "No receipt")
             XCTAssertEqual(booking.letter, "Q")
             XCTAssertEqual(booking.tier, tier)
             XCTAssertEqual(booking.note, "For a birthday")
+            XCTAssertEqual(booking.published, tier == .deluxe)
             XCTAssertNotNil(booking.transactionID)
         }
-        let restored = BookingStore(file: file)
+        let restored = BookingStore(file: file, personal: PersonalStore(keychainService: "Alphabetix.Offline.Tests"))
         XCTAssertEqual(restored.bookings.map(\.tier), [.standard, .deluxe, .standard])
         XCTAssertEqual(Set(restored.bookings.compactMap(\.transactionID)).count, 3)
 
@@ -45,7 +83,7 @@ final class BookingTests: XCTestCase {
         let pending = try XCTUnwrap(session.allTransactions().first { $0.state == .deferred })
         listener.cancel()
         await listener.value
-        let reopened = BookingStore(file: file)
+        let reopened = BookingStore(file: file, personal: PersonalStore(keychainService: "Alphabetix.Offline.Tests"))
         let confirmed = expectation(description: "Deferred purchase verified")
         let subscription = reopened.$receipt.compactMap { $0 }.first().sink { _ in confirmed.fulfill() }
         defer { subscription.cancel() }

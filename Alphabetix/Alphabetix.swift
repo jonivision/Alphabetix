@@ -15,6 +15,7 @@ struct Alphabetix: App {
         WindowGroup {
             ContentView()
                 .environmentObject(bookings)
+                .environmentObject(bookings.personal)
                 .task {
                     // StoreKitTest must configure its session before the first StoreKit call.
                     guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }

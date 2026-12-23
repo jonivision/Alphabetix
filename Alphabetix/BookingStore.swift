@@ -16,11 +16,21 @@ struct Booking: Codable, Identifiable {
     let letter: String
     let note: String
     let date: Date
+    var published: Bool?
+    var serverTest: Bool?
     var transactionID: UInt64?
 }
 
 @MainActor
 final class BookingStore: ObservableObject {
+    let personal: PersonalStore
+    var localTest: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        true
+        #else
+        false
+        #endif
+    }
     @Published private(set) var products: [String: Product] = [:]
     @Published private(set) var bookings: [Booking] = []
     @Published private(set) var busy = false
@@ -30,7 +40,8 @@ final class BookingStore: ObservableObject {
     private let file: URL
     private var storageAvailable = true
 
-    init(file: URL = URL.applicationSupportDirectory.appending(path: "test-bookings.json")) {
+    init(file: URL = URL.applicationSupportDirectory.appending(path: "test-bookings.json"), personal: PersonalStore = PersonalStore()) {
+        self.personal = personal
         self.file = file
         do {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -49,8 +60,12 @@ final class BookingStore: ObservableObject {
     }
 
     func load() async {
-        #if DEBUG && targetEnvironment(simulator)
-        guard storageAvailable, !loading else { return }
+        guard !loading else { return }
+        if personal.linked { await personal.refresh() }
+        if !localTest {
+            guard personal.space?.appleEnvironment != nil else { products = [:]; return }
+        }
+        guard storageAvailable else { return }
         loading = true
         defer { loading = false }
         do {
@@ -59,22 +74,36 @@ final class BookingStore: ObservableObject {
         } catch {
             products = [:]
         }
-        #endif
     }
 
-    func purchase(_ tier: Freestyle, letter: String, note: String) async {
-        #if DEBUG && targetEnvironment(simulator)
-        guard !busy, storageAvailable, LetterCalendar.letters.contains(letter),
+    func purchase(_ tier: Freestyle, letter: String, note: String, published: Bool = false) async {
+        guard !busy, storageAvailable, LetterCalendar.letters.contains(letter), note.count <= 2000,
               let product = products[tier.rawValue] else { return }
         busy = true
         defer { busy = false }
         message = nil
         receipt = nil
-        let draft = Booking(id: UUID(), tier: tier, letter: letter,
-                            note: note.trimmingCharacters(in: .whitespacesAndNewlines), date: .now)
+        let reference: UUID
+        let serverTest = localTest && personal.linked
+        do {
+            if localTest && !serverTest {
+                reference = UUID()
+            } else {
+                guard serverTest ? personal.space?.demoEnabled == true : personal.space?.appleEnvironment != nil else {
+                    throw SyncFailure.unavailable
+                }
+                reference = try await personal.draft(tier: tier, letter: letter, note: note, published: published, demo: serverTest)
+            }
+        } catch {
+            message = "Couldn’t save this request to your account. Checkout hasn’t started."
+            return
+        }
+        let draft = Booking(id: reference, tier: tier, letter: letter,
+                            note: serverTest ? "" : note.trimmingCharacters(in: .whitespacesAndNewlines),
+                            date: .now, published: published, serverTest: serverTest)
         // Persist before calling StoreKit so delayed approvals retain the original form.
         do {
-            try save([draft] + bookings)
+            if localTest { try save([draft] + bookings) }
         } catch {
             message = "Couldn’t save this request. Checkout hasn’t started."
             return
@@ -84,7 +113,7 @@ final class BookingStore: ObservableObject {
             case .success(let result):
                 await record(result)
             case .pending:
-                message = "Awaiting approval. Your test request is saved on this device."
+                message = "Awaiting approval. Your request has been saved."
             case .userCancelled:
                 try discard(draft)
                 message = "Checkout cancelled. Your form is still here."
@@ -94,34 +123,50 @@ final class BookingStore: ObservableObject {
         } catch {
             do {
                 try discard(draft)
-                message = "Test checkout failed. Please try again."
+                message = "Checkout failed. Check your orders before trying again."
             } catch {
                 message = "Couldn’t update local bookings. Reopen the app before trying again."
             }
         }
-        #endif
     }
 
     private func discard(_ draft: Booking) throws {
+        guard localTest else { return }
         try save(bookings.filter { $0.id != draft.id || $0.transactionID != nil })
     }
 
     func listen() async {
-        #if DEBUG && targetEnvironment(simulator)
         // Subscribe immediately so approvals arriving during recovery aren't missed.
         let recovery = Task { await recover() }
         defer { recovery.cancel() }
         for await result in Transaction.updates { await record(result) }
-        #endif
     }
 
     func recover() async {
-        #if DEBUG && targetEnvironment(simulator)
         for await result in Transaction.unfinished { await record(result) }
-        #endif
     }
 
     private func record(_ result: VerificationResult<Transaction>) async {
+        if !localTest {
+            guard case .verified(let transaction) = result,
+                  transaction.revocationDate == nil, let id = transaction.appAccountToken,
+                  let tier = Freestyle(rawValue: transaction.productID) else {
+                message = "Unverified transaction. No booking was confirmed."
+                return
+            }
+            do {
+                try await personal.verify(id, signed: result.jwsRepresentation)
+                await transaction.finish()
+                if let order = personal.space?.bookings.first(where: { $0.id == id }) {
+                    receipt = Booking(id: id, tier: tier, letter: order.letter, note: "",
+                                      date: transaction.purchaseDate, published: order.published, transactionID: transaction.id)
+                }
+                message = "Booking confirmed. See My space for updates."
+            } catch {
+                message = "Payment awaits server verification. Reconnect the original account and reopen this form to retry."
+            }
+            return
+        }
         guard case .verified(let transaction) = result,
               transaction.environment == .xcode, transaction.revocationDate == nil,
               let token = transaction.appAccountToken,
@@ -134,11 +179,15 @@ final class BookingStore: ObservableObject {
             if existing == transaction.id { await transaction.finish() }
             return
         }
-        var updated = bookings
-        updated[index].transactionID = transaction.id
         do {
+            #if DEBUG && targetEnvironment(simulator)
+            if bookings[index].serverTest == true { try await personal.confirmDemo(token) }
+            #endif
+            guard let current = bookings.firstIndex(where: { $0.id == token }) else { return }
+            var updated = bookings
+            updated[current].transactionID = transaction.id
             try save(updated)
-            receipt = updated[index]
+            receipt = updated[current]
             message = nil
             await transaction.finish()
         } catch {
