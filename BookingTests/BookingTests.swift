@@ -5,6 +5,23 @@ import Combine
 @testable import Alphabetix
 
 final class BookingTests: XCTestCase {
+    #if DEBUG && targetEnvironment(simulator)
+    @MainActor
+    func testLocalPreview() async throws {
+        guard ProcessInfo.processInfo.environment["ALPHABETIX_TEST_PREVIEW"] == "1" else {
+            throw XCTSkip("Optional: run with local Rails in demo mode")
+        }
+        let account = PersonalStore(keychainService: "Alphabetix.Preview.Tests")
+        try await account.preview()
+        XCTAssertTrue(account.space?.label.hasPrefix("preview-") == true)
+        XCTAssertEqual(account.space?.entries.count, 0)
+        await account.setPower("X")
+        XCTAssertEqual(account.space?.powerLetter, "X")
+        await account.unlink()
+        XCTAssertFalse(account.linked)
+    }
+    #endif
+
     @MainActor
     func testLocalPhoneLogin() async throws {
         guard let phone = ProcessInfo.processInfo.environment["ALPHABETIX_TEST_PHONE"] else {

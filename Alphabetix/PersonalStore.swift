@@ -126,6 +126,13 @@ final class PersonalStore: ObservableObject {
         }
     }
 
+    #if DEBUG && targetEnvironment(simulator)
+    func preview() async throws {
+        let data = try await call("auth/preview", method: "POST", body: [:])
+        try await connect(data)
+    }
+    #endif
+
     func startLogin(_ kind: String, destination: String = "") async throws -> LoginRequest {
         let data = try await call("auth/start", method: "POST", body: ["kind": kind, "destination": destination])
         let decoder = JSONDecoder()

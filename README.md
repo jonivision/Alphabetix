@@ -38,6 +38,11 @@ with separate preferences.
 
 ## My space and sync
 
+For local UI testing, run the Rails demo on `127.0.0.1:3210`, then choose
+**Settings → My space · iPhone sync → Try a test account** in a Debug simulator.
+Each tap creates a new development customer. To share an existing web preview,
+use its pairing code instead. Release builds omit the shortcut.
+
 In **Settings → My space · iPhone sync**, use phone registration, Sign in
 with Apple, a verified email recovery code or an existing web pairing code.
 Link methods on the web while signed in to keep a single account.

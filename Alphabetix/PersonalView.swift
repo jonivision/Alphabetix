@@ -160,6 +160,10 @@ private struct LoginOptions: View {
                 }
                 Button("Start over") { self.request = nil; code = ""; account.message = nil }
             } else {
+                #if DEBUG && targetEnvironment(simulator)
+                Button("Try a test account") { run { try await account.preview() } }
+                Text("Local preview · Creates a new account on the demo server. Use fictional details. Data stays on the server after disconnecting.")
+                #endif
                 Button("Continue with Apple") { run { request = try await account.startLogin("apple") } }
                 Picker("Method", selection: $kind) {
                     Text("Phone").tag("sms")
