@@ -1,0 +1,43 @@
+{
+  "identifier" : "B34E3462",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "50.00",
+      "familyShareable" : false,
+      "internalID" : "5810456501",
+      "localizations" : [
+        {
+          "description" : "One Alphabetix Freestyle based on your chosen letter and note.",
+          "displayName" : "Alphabetix Freestyle",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "alphabetix.freestyle.standard",
+      "referenceName" : "Alphabetix Freestyle",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "150.00",
+      "familyShareable" : false,
+      "internalID" : "5810456502",
+      "localizations" : [
+        {
+          "description" : "One Deluxe Freestyle based on your chosen letter and note.",
+          "displayName" : "Deluxe Freestyle",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "alphabetix.freestyle.deluxe",
+      "referenceName" : "Deluxe Freestyle",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [],
+  "version" : { "major" : 3, "minor" : 0 }
+}

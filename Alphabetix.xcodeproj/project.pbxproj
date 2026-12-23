@@ -7,81 +7,74 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		37580CAE2976814F0072173C /* GlobalConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37580CAD2976814F0072173C /* GlobalConstant.swift */; };
-		37580CAF2976814F0072173C /* GlobalConstant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37580CAD2976814F0072173C /* GlobalConstant.swift */; };
-		375FB27C2962BB0C009F10AC /* Alphabetix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375FB27B2962BB0C009F10AC /* Alphabetix.swift */; };
-		375FB27E2962BB0C009F10AC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375FB27D2962BB0C009F10AC /* ContentView.swift */; };
 		375FB2802962BB0F009F10AC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 375FB27F2962BB0F009F10AC /* Assets.xcassets */; };
 		375FB2832962BB0F009F10AC /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 375FB2822962BB0F009F10AC /* Preview Assets.xcassets */; };
-		375FB28B29630349009F10AC /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375FB28A29630349009F10AC /* DateExtension.swift */; };
-		375FB28E296303DC009F10AC /* DateTimeClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375FB28D296303DC009F10AC /* DateTimeClasses.swift */; };
-		3769DCA42967EEBB006143F2 /* XelaButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3769DCA32967EEBA006143F2 /* XelaButton.swift */; };
-		3769DCA82967EF3C006143F2 /* XelaButtonState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3769DCA52967EF3C006143F2 /* XelaButtonState.swift */; };
-		3769DCA92967EF3C006143F2 /* XelaButtonSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3769DCA62967EF3C006143F2 /* XelaButtonSize.swift */; };
-		3769DCAA2967EF3C006143F2 /* XelaButtonType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3769DCA72967EF3C006143F2 /* XelaButtonType.swift */; };
-		3769DCAC2967EFCE006143F2 /* Colors-Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3769DCAB2967EFCE006143F2 /* Colors-Constants.swift */; };
-		37BC1438296BDF23009997F6 /* Notification.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37BC1437296BDF23009997F6 /* Notification.swift */; };
-		37BC1443296C00E9009997F6 /* ApphabetixApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37BC1442296C00E9009997F6 /* ApphabetixApp.swift */; };
-		37BC1445296C00E9009997F6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37BC1444296C00E9009997F6 /* ContentView.swift */; };
 		37BC144A296C00EC009997F6 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 37BC1449296C00EC009997F6 /* Preview Assets.xcassets */; };
-		37BC144E296C014B009997F6 /* DateTimeClasses.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375FB28D296303DC009F10AC /* DateTimeClasses.swift */; };
 		37BC144F296C015E009997F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 375FB27F2962BB0F009F10AC /* Assets.xcassets */; };
-		37BC1450296C0198009997F6 /* DateExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375FB28A29630349009F10AC /* DateExtension.swift */; };
-		37D30784296E81FE006C9C07 /* letterPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D30783296E81FE006C9C07 /* letterPickerView.swift */; };
-		37D848422966BE71000D692C /* TextExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848412966BE71000D692C /* TextExtensions.swift */; };
-		37D848482966BEF4000D692C /* XelaWeekdayHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848432966BEF2000D692C /* XelaWeekdayHeader.swift */; };
-		37D848492966BEF4000D692C /* XelaDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848442966BEF3000D692C /* XelaDate.swift */; };
-		37D8484A2966BEF4000D692C /* XelaDatePickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848452966BEF3000D692C /* XelaDatePickerCell.swift */; };
-		37D8484B2966BEF4000D692C /* XelaDatePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848462966BEF3000D692C /* XelaDatePicker.swift */; };
-		37D8484C2966BEF4000D692C /* XelaMonth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848472966BEF4000D692C /* XelaMonth.swift */; };
-		37D8484F2966C150000D692C /* XelaColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D8484E2966C14F000D692C /* XelaColor.swift */; };
-		37D848512966C213000D692C /* XelaDivider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848502966C213000D692C /* XelaDivider.swift */; };
-		37D848542966C28A000D692C /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848532966C28A000D692C /* ColorExtensions.swift */; };
-		37D848562966C2D5000D692C /* XelaColorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848552966C2D5000D692C /* XelaColorSettings.swift */; };
-		37D848582966C325000D692C /* XelaDateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848572966C325000D692C /* XelaDateManager.swift */; };
-		37D8485A2966D313000D692C /* XelaColorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D848592966D313000D692C /* XelaColorModel.swift */; };
-		37D8485E2966D3E7000D692C /* XelaDividerStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D8485C2966D3E7000D692C /* XelaDividerStyle.swift */; };
-		37D8485F2966D3E7000D692C /* XelaDividerOrientation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D8485D2966D3E7000D692C /* XelaDividerOrientation.swift */; };
-		B5664CE82ADFB86000CAE544 /* Userdefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5664CE72ADFB86000CAE544 /* Userdefaults.swift */; };
-		B593218D2AE0D1E30038073F /* PromptMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B593218C2AE0D1E30038073F /* PromptMessage.swift */; };
+		41EA9C8EE41042A28CFAD215 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4D435213528B4404A115962A /* PrivacyInfo.xcprivacy */; };
+		4A2304F6071D0BF06CB689B1 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B8AC9DBCF385261923AC8AB /* Reminders.swift */; };
+		4D794A169E909B02A9C3EC68 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE2E02DC0CD8C8AD92418C47 /* Foundation.framework */; };
+		77A874AD104023058EE4BD5E /* Alphabetix Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 37BC1440296C00E9009997F6 /* Alphabetix Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		88FD140EF054F4834E2F3C49 /* LetterCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3B5A898F328D096394BA0B /* LetterCalendar.swift */; };
+		8EFC49FBE26349C8DC527850 /* Freestyles.storekit in Resources */ = {isa = PBXBuildFile; fileRef = AA03727C42105BF22D6A8275 /* Freestyles.storekit */; };
+		919B26C7DB2C1ECA673C3BAB /* BookingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6735AD73064CD3A5CF161883 /* BookingStore.swift */; };
+		93465F6C35DBC10CF6A64464 /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E48195E31C44D9F90A829F /* WatchApp.swift */; };
+		93675139556FFE5D3E28B197 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E04C9DB73EF37052545562A /* ContentView.swift */; };
+		9931F15267AB805394054C1A /* LetterCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3B5A898F328D096394BA0B /* LetterCalendar.swift */; };
+		AC123421B607FB423EF08C4C /* BookingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0558F2D2EE052A568212CC0A /* BookingTests.swift */; };
+		CBB56B0CC15AFF77487C2E7E /* BookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E677BA5CFB4D4C78751028BC /* BookingView.swift */; };
+		D3FE51337FB4B3339B010306 /* Alphabetix.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7F6F05A3757F535A0AD20A /* Alphabetix.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		341CB419B1167134F8309D1B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 375FB2702962BB0C009F10AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 37BC143F296C00E9009997F6;
+			remoteInfo = "Alphabetix Watch App";
+		};
+		BDE8592FC2C6C9BDEFF15F04 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 375FB2702962BB0C009F10AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 375FB2772962BB0C009F10AC;
+			remoteInfo = Alphabetix;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4F4BC58589A8A197B363FC9E /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				77A874AD104023058EE4BD5E /* Alphabetix Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		37580CAD2976814F0072173C /* GlobalConstant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalConstant.swift; sourceTree = "<group>"; };
+		0558F2D2EE052A568212CC0A /* BookingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookingTests.swift; sourceTree = "<group>"; };
+		2B8AC9DBCF385261923AC8AB /* Reminders.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		375FB2782962BB0C009F10AC /* Alphabetix.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Alphabetix.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		375FB27B2962BB0C009F10AC /* Alphabetix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alphabetix.swift; sourceTree = "<group>"; };
-		375FB27D2962BB0C009F10AC /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		375FB27F2962BB0F009F10AC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		375FB2822962BB0F009F10AC /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		375FB28A29630349009F10AC /* DateExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateExtension.swift; sourceTree = "<group>"; };
-		375FB28D296303DC009F10AC /* DateTimeClasses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTimeClasses.swift; sourceTree = "<group>"; };
-		3769DCA32967EEBA006143F2 /* XelaButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaButton.swift; sourceTree = "<group>"; };
-		3769DCA52967EF3C006143F2 /* XelaButtonState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaButtonState.swift; sourceTree = "<group>"; };
-		3769DCA62967EF3C006143F2 /* XelaButtonSize.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaButtonSize.swift; sourceTree = "<group>"; };
-		3769DCA72967EF3C006143F2 /* XelaButtonType.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaButtonType.swift; sourceTree = "<group>"; };
-		3769DCAB2967EFCE006143F2 /* Colors-Constants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "Colors-Constants.swift"; sourceTree = "<group>"; };
-		37BC1437296BDF23009997F6 /* Notification.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notification.swift; sourceTree = "<group>"; };
 		37BC1440296C00E9009997F6 /* Alphabetix Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Alphabetix Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		37BC1442296C00E9009997F6 /* ApphabetixApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApphabetixApp.swift; sourceTree = "<group>"; };
-		37BC1444296C00E9009997F6 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		37BC1449296C00EC009997F6 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		37D30783296E81FE006C9C07 /* letterPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = letterPickerView.swift; sourceTree = "<group>"; };
-		37D848412966BE71000D692C /* TextExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextExtensions.swift; sourceTree = "<group>"; };
-		37D848432966BEF2000D692C /* XelaWeekdayHeader.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaWeekdayHeader.swift; sourceTree = "<group>"; };
-		37D848442966BEF3000D692C /* XelaDate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDate.swift; sourceTree = "<group>"; };
-		37D848452966BEF3000D692C /* XelaDatePickerCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDatePickerCell.swift; sourceTree = "<group>"; };
-		37D848462966BEF3000D692C /* XelaDatePicker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDatePicker.swift; sourceTree = "<group>"; };
-		37D848472966BEF4000D692C /* XelaMonth.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaMonth.swift; sourceTree = "<group>"; };
-		37D8484E2966C14F000D692C /* XelaColor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaColor.swift; sourceTree = "<group>"; };
-		37D848502966C213000D692C /* XelaDivider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDivider.swift; sourceTree = "<group>"; };
-		37D848532966C28A000D692C /* ColorExtensions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
-		37D848552966C2D5000D692C /* XelaColorSettings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaColorSettings.swift; sourceTree = "<group>"; };
-		37D848572966C325000D692C /* XelaDateManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDateManager.swift; sourceTree = "<group>"; };
-		37D848592966D313000D692C /* XelaColorModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaColorModel.swift; sourceTree = "<group>"; };
-		37D8485C2966D3E7000D692C /* XelaDividerStyle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDividerStyle.swift; sourceTree = "<group>"; };
-		37D8485D2966D3E7000D692C /* XelaDividerOrientation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = XelaDividerOrientation.swift; sourceTree = "<group>"; };
-		B5664CE72ADFB86000CAE544 /* Userdefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Userdefaults.swift; sourceTree = "<group>"; };
-		B593218C2AE0D1E30038073F /* PromptMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptMessage.swift; sourceTree = "<group>"; };
+		4D435213528B4404A115962A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4E04C9DB73EF37052545562A /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		51D2F6684BBDCD95C1B7797B /* BookingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BookingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6735AD73064CD3A5CF161883 /* BookingStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookingStore.swift; sourceTree = "<group>"; };
+		AA03727C42105BF22D6A8275 /* Freestyles.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Freestyles.storekit; sourceTree = "<group>"; };
+		AE2E02DC0CD8C8AD92418C47 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		B7E48195E31C44D9F90A829F /* WatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		CD3B5A898F328D096394BA0B /* LetterCalendar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LetterCalendar.swift; sourceTree = "<group>"; };
+		DD7F6F05A3757F535A0AD20A /* Alphabetix.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Alphabetix.swift; sourceTree = "<group>"; };
+		E677BA5CFB4D4C78751028BC /* BookingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookingView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +92,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F0296C45A4E7A45F141FEA6D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D794A169E909B02A9C3EC68 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -106,8 +107,12 @@
 			isa = PBXGroup;
 			children = (
 				375FB27A2962BB0C009F10AC /* Alphabetix */,
-				37BC1441296C00E9009997F6 /* Apphabetix Watch App */,
+				37BC1441296C00E9009997F6 /* Alphabetix Watch App */,
 				375FB2792962BB0C009F10AC /* Products */,
+				91EE9470ECBD8E714735FDF9 /* Core */,
+				AA03727C42105BF22D6A8275 /* Freestyles.storekit */,
+				9EED1BDACA4FCACFD89ABA76 /* Frameworks */,
+				CA9DE2B0FB7CE86E59ED4F88 /* BookingTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -116,6 +121,7 @@
 			children = (
 				375FB2782962BB0C009F10AC /* Alphabetix.app */,
 				37BC1440296C00E9009997F6 /* Alphabetix Watch App.app */,
+				51D2F6684BBDCD95C1B7797B /* BookingTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -123,13 +129,14 @@
 		375FB27A2962BB0C009F10AC /* Alphabetix */ = {
 			isa = PBXGroup;
 			children = (
-				3769DCA02967E7EF006143F2 /* Views */,
-				37D8483F2966BE01000D692C /* XelaUIKit */,
-				375FB28C296303BD009F10AC /* classes */,
-				375FB28929630333009F10AC /* Extensions */,
-				375FB27B2962BB0C009F10AC /* Alphabetix.swift */,
 				375FB27F2962BB0F009F10AC /* Assets.xcassets */,
 				375FB2812962BB0F009F10AC /* Preview Content */,
+				DD7F6F05A3757F535A0AD20A /* Alphabetix.swift */,
+				4D435213528B4404A115962A /* PrivacyInfo.xcprivacy */,
+				4E04C9DB73EF37052545562A /* ContentView.swift */,
+				2B8AC9DBCF385261923AC8AB /* Reminders.swift */,
+				6735AD73064CD3A5CF161883 /* BookingStore.swift */,
+				E677BA5CFB4D4C78751028BC /* BookingView.swift */,
 			);
 			path = Alphabetix;
 			sourceTree = "<group>";
@@ -142,43 +149,13 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		375FB28929630333009F10AC /* Extensions */ = {
+		37BC1441296C00E9009997F6 /* Alphabetix Watch App */ = {
 			isa = PBXGroup;
 			children = (
-				375FB28A29630349009F10AC /* DateExtension.swift */,
-				37580CAD2976814F0072173C /* GlobalConstant.swift */,
-			);
-			path = Extensions;
-			sourceTree = "<group>";
-		};
-		375FB28C296303BD009F10AC /* classes */ = {
-			isa = PBXGroup;
-			children = (
-				375FB28D296303DC009F10AC /* DateTimeClasses.swift */,
-				37BC1437296BDF23009997F6 /* Notification.swift */,
-				B5664CE72ADFB86000CAE544 /* Userdefaults.swift */,
-			);
-			path = classes;
-			sourceTree = "<group>";
-		};
-		3769DCA02967E7EF006143F2 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				375FB27D2962BB0C009F10AC /* ContentView.swift */,
-				37D30783296E81FE006C9C07 /* letterPickerView.swift */,
-				B593218C2AE0D1E30038073F /* PromptMessage.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
-		37BC1441296C00E9009997F6 /* Apphabetix Watch App */ = {
-			isa = PBXGroup;
-			children = (
-				37BC1442296C00E9009997F6 /* ApphabetixApp.swift */,
-				37BC1444296C00E9009997F6 /* ContentView.swift */,
 				37BC1448296C00EC009997F6 /* Preview Content */,
+				B7E48195E31C44D9F90A829F /* WatchApp.swift */,
 			);
-			path = "Apphabetix Watch App";
+			path = "Alphabetix Watch App";
 			sourceTree = "<group>";
 		};
 		37BC1448296C00EC009997F6 /* Preview Content */ = {
@@ -189,54 +166,38 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		37D8483F2966BE01000D692C /* XelaUIKit */ = {
+		91EE9470ECBD8E714735FDF9 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				3769DCA62967EF3C006143F2 /* XelaButtonSize.swift */,
-				3769DCA52967EF3C006143F2 /* XelaButtonState.swift */,
-				3769DCA72967EF3C006143F2 /* XelaButtonType.swift */,
-				3769DCA32967EEBA006143F2 /* XelaButton.swift */,
-				37D848572966C325000D692C /* XelaDateManager.swift */,
-				37D848552966C2D5000D692C /* XelaColorSettings.swift */,
-				37D848502966C213000D692C /* XelaDivider.swift */,
-				37D8484E2966C14F000D692C /* XelaColor.swift */,
-				37D8484D2966C11D000D692C /* Models */,
-				37D848442966BEF3000D692C /* XelaDate.swift */,
-				37D848462966BEF3000D692C /* XelaDatePicker.swift */,
-				37D848452966BEF3000D692C /* XelaDatePickerCell.swift */,
-				37D848472966BEF4000D692C /* XelaMonth.swift */,
-				37D848432966BEF2000D692C /* XelaWeekdayHeader.swift */,
-				37D848402966BE54000D692C /* Extensions */,
+				CD3B5A898F328D096394BA0B /* LetterCalendar.swift */,
 			);
-			path = XelaUIKit;
+			name = Core;
+			path = Core;
 			sourceTree = "<group>";
 		};
-		37D848402966BE54000D692C /* Extensions */ = {
+		9EED1BDACA4FCACFD89ABA76 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				37D848532966C28A000D692C /* ColorExtensions.swift */,
-				37D848412966BE71000D692C /* TextExtensions.swift */,
+				D1854AA3403456977D262611 /* iOS */,
 			);
-			path = Extensions;
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		37D8484D2966C11D000D692C /* Models */ = {
+		CA9DE2B0FB7CE86E59ED4F88 /* BookingTests */ = {
 			isa = PBXGroup;
 			children = (
-				3769DCAB2967EFCE006143F2 /* Colors-Constants.swift */,
-				37D8485B2966D3CF000D692C /* Divider */,
-				37D848592966D313000D692C /* XelaColorModel.swift */,
+				0558F2D2EE052A568212CC0A /* BookingTests.swift */,
 			);
-			path = Models;
+			name = BookingTests;
+			path = BookingTests;
 			sourceTree = "<group>";
 		};
-		37D8485B2966D3CF000D692C /* Divider */ = {
+		D1854AA3403456977D262611 /* iOS */ = {
 			isa = PBXGroup;
 			children = (
-				37D8485D2966D3E7000D692C /* XelaDividerOrientation.swift */,
-				37D8485C2966D3E7000D692C /* XelaDividerStyle.swift */,
+				AE2E02DC0CD8C8AD92418C47 /* Foundation.framework */,
 			);
-			path = Divider;
+			name = iOS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -249,10 +210,12 @@
 				375FB2742962BB0C009F10AC /* Sources */,
 				375FB2752962BB0C009F10AC /* Frameworks */,
 				375FB2762962BB0C009F10AC /* Resources */,
+				4F4BC58589A8A197B363FC9E /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				06DB856746D614181979B62F /* PBXTargetDependency */,
 			);
 			name = Alphabetix;
 			productName = TinyCalender;
@@ -272,9 +235,27 @@
 			dependencies = (
 			);
 			name = "Alphabetix Watch App";
-			productName = "Apphabetix Watch App";
+			productName = "Alphabetix Watch App";
 			productReference = 37BC1440296C00E9009997F6 /* Alphabetix Watch App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		9B6CBBCF597F030DFC6FFB01 /* BookingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F7E6EEB6BB33EB2A76EE2A9 /* Build configuration list for PBXNativeTarget "BookingTests" */;
+			buildPhases = (
+				D857F76AD7AF7E23FBC84C1A /* Sources */,
+				F0296C45A4E7A45F141FEA6D /* Frameworks */,
+				65D15CFF6A81509C1ECBC679 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1233D955FD575B1AE726E3A1 /* PBXTargetDependency */,
+			);
+			name = BookingTests;
+			productName = BookingTests;
+			productReference = 51D2F6684BBDCD95C1B7797B /* BookingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -304,15 +285,13 @@
 				Base,
 			);
 			mainGroup = 375FB26F2962BB0C009F10AC;
-			packageReferences = (
-				B593218E2AE0DC300038073F /* XCRemoteSwiftPackageReference "PopupView" */,
-			);
 			productRefGroup = 375FB2792962BB0C009F10AC /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				375FB2772962BB0C009F10AC /* Alphabetix */,
 				37BC143F296C00E9009997F6 /* Alphabetix Watch App */,
+				9B6CBBCF597F030DFC6FFB01 /* BookingTests */,
 			);
 		};
 /* End PBXProject section */
@@ -324,6 +303,7 @@
 			files = (
 				375FB2832962BB0F009F10AC /* Preview Assets.xcassets in Resources */,
 				375FB2802962BB0F009F10AC /* Assets.xcassets in Resources */,
+				41EA9C8EE41042A28CFAD215 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -336,6 +316,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		65D15CFF6A81509C1ECBC679 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EFC49FBE26349C8DC527850 /* Freestyles.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -343,34 +331,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				37D848492966BEF4000D692C /* XelaDate.swift in Sources */,
-				37D30784296E81FE006C9C07 /* letterPickerView.swift in Sources */,
-				37D848582966C325000D692C /* XelaDateManager.swift in Sources */,
-				37D848542966C28A000D692C /* ColorExtensions.swift in Sources */,
-				37D8484A2966BEF4000D692C /* XelaDatePickerCell.swift in Sources */,
-				375FB28E296303DC009F10AC /* DateTimeClasses.swift in Sources */,
-				375FB27E2962BB0C009F10AC /* ContentView.swift in Sources */,
-				375FB28B29630349009F10AC /* DateExtension.swift in Sources */,
-				37D848512966C213000D692C /* XelaDivider.swift in Sources */,
-				37D8485F2966D3E7000D692C /* XelaDividerOrientation.swift in Sources */,
-				3769DCA92967EF3C006143F2 /* XelaButtonSize.swift in Sources */,
-				375FB27C2962BB0C009F10AC /* Alphabetix.swift in Sources */,
-				37D8485A2966D313000D692C /* XelaColorModel.swift in Sources */,
-				37D848562966C2D5000D692C /* XelaColorSettings.swift in Sources */,
-				B5664CE82ADFB86000CAE544 /* Userdefaults.swift in Sources */,
-				3769DCAA2967EF3C006143F2 /* XelaButtonType.swift in Sources */,
-				37D8484C2966BEF4000D692C /* XelaMonth.swift in Sources */,
-				B593218D2AE0D1E30038073F /* PromptMessage.swift in Sources */,
-				37D848422966BE71000D692C /* TextExtensions.swift in Sources */,
-				37580CAE2976814F0072173C /* GlobalConstant.swift in Sources */,
-				37D8485E2966D3E7000D692C /* XelaDividerStyle.swift in Sources */,
-				3769DCA82967EF3C006143F2 /* XelaButtonState.swift in Sources */,
-				37D8484F2966C150000D692C /* XelaColor.swift in Sources */,
-				3769DCA42967EEBB006143F2 /* XelaButton.swift in Sources */,
-				37BC1438296BDF23009997F6 /* Notification.swift in Sources */,
-				37D848482966BEF4000D692C /* XelaWeekdayHeader.swift in Sources */,
-				3769DCAC2967EFCE006143F2 /* Colors-Constants.swift in Sources */,
-				37D8484B2966BEF4000D692C /* XelaDatePicker.swift in Sources */,
+				88FD140EF054F4834E2F3C49 /* LetterCalendar.swift in Sources */,
+				D3FE51337FB4B3339B010306 /* Alphabetix.swift in Sources */,
+				93675139556FFE5D3E28B197 /* ContentView.swift in Sources */,
+				4A2304F6071D0BF06CB689B1 /* Reminders.swift in Sources */,
+				919B26C7DB2C1ECA673C3BAB /* BookingStore.swift in Sources */,
+				CBB56B0CC15AFF77487C2E7E /* BookingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -378,20 +344,58 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				37BC144E296C014B009997F6 /* DateTimeClasses.swift in Sources */,
-				37580CAF2976814F0072173C /* GlobalConstant.swift in Sources */,
-				37BC1450296C0198009997F6 /* DateExtension.swift in Sources */,
-				37BC1445296C00E9009997F6 /* ContentView.swift in Sources */,
-				37BC1443296C00E9009997F6 /* ApphabetixApp.swift in Sources */,
+				9931F15267AB805394054C1A /* LetterCalendar.swift in Sources */,
+				93465F6C35DBC10CF6A64464 /* WatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D857F76AD7AF7E23FBC84C1A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC123421B607FB423EF08C4C /* BookingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		06DB856746D614181979B62F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Alphabetix Watch App";
+			target = 37BC143F296C00E9009997F6 /* Alphabetix Watch App */;
+			targetProxy = 341CB419B1167134F8309D1B /* PBXContainerItemProxy */;
+		};
+		1233D955FD575B1AE726E3A1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Alphabetix;
+			target = 375FB2772962BB0C009F10AC /* Alphabetix */;
+			targetProxy = BDE8592FC2C6C9BDEFF15F04 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		2841DEC71DD26826F5B0B42F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ALPHABETIX_BUNDLE_ID).BookingTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Alphabetix.app/Alphabetix";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		375FB2842962BB0F009F10AC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALPHABETIX_BUNDLE_ID = com.MICharisma.Alphabetix;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -452,6 +456,7 @@
 		375FB2852962BB0F009F10AC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ALPHABETIX_BUNDLE_ID = com.MICharisma.Alphabetix;
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -512,7 +517,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Alphabetix/Preview Content\"";
-				DEVELOPMENT_TEAM = C7FJS9SLNW;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
@@ -526,14 +530,14 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.MICharisma.Alphabetix;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ALPHABETIX_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -547,7 +551,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Alphabetix/Preview Content\"";
-				DEVELOPMENT_TEAM = C7FJS9SLNW;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
@@ -561,14 +564,14 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.MICharisma.Alphabetix;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ALPHABETIX_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -580,25 +583,24 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"Apphabetix Watch App/Preview Content\"";
-				DEVELOPMENT_TEAM = YFW8984WKD;
+				DEVELOPMENT_ASSET_PATHS = "\"Alphabetix Watch App/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				EXCLUDED_ARCHS = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Apphabetix;
+				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(ALPHABETIX_BUNDLE_ID)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = .watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ALPHABETIX_BUNDLE_ID).watchkitapp";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 4;
 				WATCHOS_DEPLOYMENT_TARGET = 9.1;
 			};
@@ -611,29 +613,44 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"Apphabetix Watch App/Preview Content\"";
-				DEVELOPMENT_TEAM = YFW8984WKD;
+				DEVELOPMENT_ASSET_PATHS = "\"Alphabetix Watch App/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				EXCLUDED_ARCHS = arm64;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Apphabetix;
+				INFOPLIST_KEY_CFBundleDisplayName = Alphabetix;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(ALPHABETIX_BUNDLE_ID)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = .watchkitapp;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ALPHABETIX_BUNDLE_ID).watchkitapp";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 4;
 				WATCHOS_DEPLOYMENT_TARGET = 9.1;
 			};
 			name = Release;
+		};
+		8D0ABD85E2FE0BB4DA95A444 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ALPHABETIX_BUNDLE_ID).BookingTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Alphabetix.app/Alphabetix";
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -665,18 +682,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-/* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		B593218E2AE0DC300038073F /* XCRemoteSwiftPackageReference "PopupView" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/exyte/PopupView.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.7.0;
-			};
+		4F7E6EEB6BB33EB2A76EE2A9 /* Build configuration list for PBXNativeTarget "BookingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2841DEC71DD26826F5B0B42F /* Release */,
+				8D0ABD85E2FE0BB4DA95A444 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
-/* End XCRemoteSwiftPackageReference section */
+/* End XCConfigurationList section */
 	};
 	rootObject = 375FB2702962BB0C009F10AC /* Project object */;
 }

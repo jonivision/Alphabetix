@@ -1,0 +1,15 @@
+name: Verify Alphabetix
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - name: Build iOS and embedded Watch app
+        run: |
+          xcodebuild -quiet -project Alphabetix.xcodeproj -scheme Alphabetix \
+            -configuration Release -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO build
