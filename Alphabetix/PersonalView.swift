@@ -1,4 +1,5 @@
 import SwiftUI
+import AuthenticationServices
 
 struct PersonalView: View {
     @EnvironmentObject private var account: PersonalStore
@@ -18,10 +19,25 @@ struct PersonalView: View {
         List {
             if let message = account.message { Text(message).foregroundStyle(.secondary) }
             if let space = account.space {
-                Section(space.email) {
+                Section(space.label) {
                     Button("Refresh") { Task { await account.refresh() } }
                     Button("Disconnect iPhone", role: .destructive) { Task { await account.unlink() } }
                 }
+                if let prefs = space.messages {
+                    Section("Optional texts") {
+                        if prefs.stopped {
+                            Text("Texts stopped. Reply START to your previous message to enable preferences again.")
+                        } else {
+                            Text("Recurring messages. Rates may apply. Reply STOP to unsubscribe or HELP for help. No purchase requires consent.")
+                            preference("Booking and delivery", "sms_bookings_at", prefs.smsBookingsAt)
+                            preference("Daily letter", "sms_daily_at", prefs.smsDailyAt)
+                            preference("Power letter days", "sms_power_at", prefs.smsPowerAt)
+                            preference("Occasional news and offers", "sms_marketing_consent_at", prefs.smsMarketingConsentAt)
+                            Text("Letters arrive at 9 AM (\(prefs.timeZone)). Change time zone in My space on the website.")
+                        }
+                    }
+                }
+                Text("Link another sign-in method or recovery email in My space on the website.")
                 Section("My journal") {
                     Button("Write for \(day)") { edit(day, in: space) }
                     ForEach(space.entries.filter { !$0.key.hasPrefix("page-") }) { entry in
@@ -70,6 +86,7 @@ struct PersonalView: View {
                 Button("Retry sync") { Task { await account.refresh() } }
                 Button("Disconnect") { Task { await account.unlink() } }
             } else {
+                LoginOptions()
                 Section("Link your account") {
                     Text("On the AlphabetiX website, open My space and get a one-time pairing code. Your website power letter will be used while connected.")
                     SecureField("Pairing code", text: $code).textInputAutocapitalization(.never)
@@ -97,6 +114,12 @@ struct PersonalView: View {
         }
     }
 
+    private func preference(_ title: String, _ key: String, _ value: Bool) -> some View {
+        Toggle(title, isOn: Binding(get: { value }, set: { enabled in
+            Task { await account.changeText(key, enabled: enabled) }
+        }))
+    }
+
     private func edit(_ key: String, in space: PersonalSpace) {
         draft = space.entries.first { $0.key == key } ?? Writing(key: key, body: "", version: -1)
     }
@@ -104,6 +127,65 @@ struct PersonalView: View {
     private func removeFile() {
         if let download { try? FileManager.default.removeItem(at: download) }
         download = nil
+    }
+}
+
+private struct LoginOptions: View {
+    @EnvironmentObject private var account: PersonalStore
+    @State private var kind = "sms"
+    @State private var destination = ""
+    @State private var code = ""
+    @State private var request: LoginRequest?
+    @State private var working = false
+
+    var body: some View {
+        Section("Sign in or register") {
+            if let request {
+                if let nonce = request.nonce {
+                    SignInWithAppleButton(.continue) { $0.nonce = nonce } onCompletion: { result in
+                        guard case .success(let authorization) = result,
+                              let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+                              let data = credential.identityToken, let token = String(data: data, encoding: .utf8) else {
+                            account.message = "Apple sign-in wasn’t completed."
+                            return
+                        }
+                        run { try await account.confirmLogin(request, value: token) }
+                    }.frame(height: 48)
+                } else {
+                    Text("Enter the six-digit code for \(destination). It expires in 10 minutes.")
+                    if let preview = request.previewCode { Text("Local test code: \(preview)") }
+                    TextField("Verification code", text: $code).keyboardType(.numberPad).textContentType(.oneTimeCode)
+                    Button("Verify and continue") { run { try await account.confirmLogin(request, value: code) } }
+                        .disabled(code.count != 6)
+                }
+                Button("Start over") { self.request = nil; code = ""; account.message = nil }
+            } else {
+                Button("Continue with Apple") { run { request = try await account.startLogin("apple") } }
+                Picker("Method", selection: $kind) {
+                    Text("Phone").tag("sms")
+                    Text("Email recovery").tag("email")
+                }.pickerStyle(.segmented).onChange(of: kind) { _ in destination = "" }
+                if kind == "sms" {
+                    TextField("+1 202 555 0126", text: $destination).keyboardType(.phonePad).textContentType(.telephoneNumber)
+                    Text("Include your country code. One verification text. Rates may apply. No recurring texts unless you opt in.")
+                } else {
+                    TextField("Verified email", text: $destination).keyboardType(.emailAddress)
+                        .textContentType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
+                }
+                Button("Send code") { run { request = try await account.startLogin(kind, destination: destination) } }
+                    .disabled(destination.isEmpty)
+            }
+            if working { ProgressView() }
+        }.disabled(working)
+    }
+
+    private func run(_ operation: @escaping @MainActor () async throws -> Void) {
+        working = true
+        account.message = nil
+        Task { @MainActor in
+            defer { working = false }
+            do { try await operation() } catch { account.message = error.localizedDescription }
+        }
     }
 }
 

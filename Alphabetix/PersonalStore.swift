@@ -19,8 +19,20 @@ struct Order: Codable, Identifiable {
     var path: String { "bookings/\(reference.uuidString.lowercased())" }
 }
 
+struct LoginRequest: Decodable {
+    let id: String
+    let nonce: String?
+    let previewCode: String?
+}
+
+struct TextPreferences: Decodable {
+    let smsBookingsAt, smsDailyAt, smsPowerAt, smsMarketingConsentAt, stopped: Bool
+    let timeZone: String
+}
+
 struct PersonalSpace: Decodable {
-    let email: String
+    let label: String
+    let messages: TextPreferences?
     let powerLetter: String?
     let entries: [Writing]
     let bookings: [Order]
@@ -29,9 +41,12 @@ struct PersonalSpace: Decodable {
 }
 
 enum SyncFailure: LocalizedError {
-    case unavailable, stale, unauthorized, keychain
+    case unavailable, stale, unauthorized, keychain, verification, limited, provider
     var errorDescription: String? {
         switch self {
+        case .verification: "Check the number, address or code. You may need a new code."
+        case .limited: "Please wait before requesting another code."
+        case .provider: "This sign-in service is unavailable."
         case .unavailable: "Couldn’t sync. Check your connection and try again."
         case .stale: "Another device edited this entry. Copy your draft before refreshing."
         case .unauthorized: "Access expired. Get a new code from My space on the website."
@@ -86,7 +101,7 @@ final class PersonalStore: ObservableObject {
     }
 
     private func call(_ path: String, method: String = "GET", body: [String: Any]? = nil) async throws -> Data {
-        guard let server, path == "pair" || token != nil else { throw SyncFailure.unavailable }
+        guard let server, path == "pair" || path.hasPrefix("auth/") || token != nil else { throw SyncFailure.unavailable }
         let credential = token
         var request = URLRequest(url: server.appending(path: path))
         request.httpMethod = method
@@ -104,13 +119,38 @@ final class PersonalStore: ObservableObject {
             clear()
             throw SyncFailure.unauthorized
         case 409: throw SyncFailure.stale
+        case 422 where path.hasPrefix("auth/"): throw SyncFailure.verification
+        case 429: throw SyncFailure.limited
+        case 503: throw SyncFailure.provider
         default: throw SyncFailure.unavailable
         }
     }
 
+    func startLogin(_ kind: String, destination: String = "") async throws -> LoginRequest {
+        let data = try await call("auth/start", method: "POST", body: ["kind": kind, "destination": destination])
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        return try decoder.decode(LoginRequest.self, from: data)
+    }
+
+    func confirmLogin(_ request: LoginRequest, value: String) async throws {
+        let field = request.nonce == nil ? "verification_code" : "identity_token"
+        let data = try await call("auth/confirm", method: "POST", body: ["challenge": request.id, field: value])
+        try await connect(data)
+    }
+
+    func changeText(_ key: String, enabled: Bool) async {
+        do { try await sync("messages", method: "PATCH", body: [key: enabled]) }
+        catch { message = error.localizedDescription }
+    }
+
     func pair(_ code: String) async throws {
-        struct Connection: Decodable { let token: String }
         let data = try await call("pair", method: "POST", body: ["pairing_code": code.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)])
+        try await connect(data)
+    }
+
+    private func connect(_ data: Data) async throws {
+        struct Connection: Decodable { let token: String }
         let connection = try JSONDecoder().decode(Connection.self, from: data)
         clear()
         var item = keychainQuery

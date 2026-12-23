@@ -38,6 +38,16 @@ with separate preferences.
 
 ## My space and sync
 
+In **Settings → My space · iPhone sync**, use phone registration, Sign in
+with Apple, a verified email recovery code or an existing web pairing code.
+Link methods on the web while signed in to keep a single account.
+The Debug simulator connects to localhost; with Rails in local preview mode,
+use `+1 202 555 0126` and enter the displayed test code. A verified phone
+enables independent text preferences. Change the time zone on the website.
+Device builds use the Sign in with Apple entitlement. Enable the capability
+on the App ID and configure the matching Rails `APPLE_SIGN_IN_BUNDLE_ID`.
+No Twilio or Apple private keys belong in the app.
+
 Run the Rails app on `127.0.0.1:3210` for Debug simulator builds. Create an
 account on the website and use **My space → Get pairing code**. In the phone's
 settings, open **My space · iPhone sync** and enter the code. One iPhone can

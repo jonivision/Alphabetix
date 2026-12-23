@@ -6,6 +6,23 @@ import Combine
 
 final class BookingTests: XCTestCase {
     @MainActor
+    func testLocalPhoneLogin() async throws {
+        guard let phone = ProcessInfo.processInfo.environment["ALPHABETIX_TEST_PHONE"] else {
+            throw XCTSkip("Optional: use a fictional phone with the local demo API")
+        }
+        let account = PersonalStore(keychainService: "Alphabetix.SMS.Tests")
+        let request = try await account.startLogin("sms", destination: phone)
+        let code = try XCTUnwrap(request.previewCode)
+        try await account.confirmLogin(request, value: code)
+        XCTAssertEqual(account.space?.messages?.smsDailyAt, false)
+        await account.changeText("sms_daily_at", enabled: true)
+        XCTAssertEqual(account.space?.messages?.smsDailyAt, true)
+        XCTAssertEqual(account.space?.messages?.smsMarketingConsentAt, false)
+        await account.unlink()
+        XCTAssertFalse(account.linked)
+    }
+
+    @MainActor
     func testRailsSync() async throws {
         guard let code = ProcessInfo.processInfo.environment["ALPHABETIX_TEST_CODE"] else {
             throw XCTSkip("Optional: pair a disposable account on localhost:3210")
